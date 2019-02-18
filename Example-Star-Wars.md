@@ -2,6 +2,18 @@
 
 # Mappings: https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl
 
+# Commands
+```
+1. ```mkdir output```
+2. ```cd output```
+3. Translate the corresponding RML: 
+   ```curl -X POST http://mappingtranslator.mappingpedia.linkeddata.es/transform -H 'Content-Type: application/json' -d '{ "prog_lang": "javascript", "dataset_type":"csv", "mapping_url":"https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl", "db_name":"starwars6.sqlite", "mapping_language":"rml", "queryplanner":"joinmonster" }' > output.zip```
+5. ```unzip output.zip```
+6. ```npm install```
+7. ```npm start```
+9. Go to http://localhost:4321/graphql from your browser, use some of the queries below
+```
+
 # Queries
 ## Q01: To query the hero in every episode
 ### GraphQL Query
