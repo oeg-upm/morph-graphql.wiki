@@ -268,6 +268,7 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2' AND 
 ```
 
 ## Q06: to verify that the hero of episode Empire is a human
+### GraphQL Query
 ```
 {
   ListHeroes {
@@ -286,4 +287,54 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2' AND 
     }
   }
 }
+```
+### GraphQL Query Result
+```
+{
+  "data": {
+    "listHeroes": [
+      {
+        "identifier": "http://starwars.mappingpedia.linkeddata.es/heroes/5/1000",
+        "hero": [
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/character/1000",
+            "name": "Luke Skywalker",
+            "type": [
+              {
+                "identifier": "http://starwars.mappingpedia.linkeddata.es/type/H",
+                "name": "Human"
+              }
+            ]
+          }
+        ],
+        "episode": [
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/episode/5",
+            "code": "Empire"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+### Resulting SQL Query
+```
+SELECT
+  "listHeroes"."episodeid" || "listHeroes"."charid" AS "epi#cha",
+  'http://starwars.mappingpedia.linkeddata.es/heroes/' || "listHeroes".episodeid || '/' || "listHeroes".charid || '' AS "identifier",
+  "hero"."id" AS "hero__id",
+  'http://starwars.mappingpedia.linkeddata.es/character/' || "hero".id || '' AS "hero__identifier",
+  '' || "hero".fname || ' ' || "hero".lname || '' AS "hero__name",
+  "type"."id" AS "hero__type__id",
+  'http://starwars.mappingpedia.linkeddata.es/type/' || "type".id || '' AS "hero__type__identifier",
+  "type"."name" AS "hero__type__name",
+  "episode"."id" AS "episode__id",
+  'http://starwars.mappingpedia.linkeddata.es/episode/' || "episode".id || '' AS "episode__identifier",
+  "episode"."code" AS "episode__code"
+FROM heroes "listHeroes"
+LEFT JOIN characters "hero" ON "listHeroes".charid = "hero".id
+LEFT JOIN types "type" ON "hero".typeid = "type".id
+LEFT JOIN episodes "episode" ON "listHeroes".episodeid = "episode".id
+WHERE "type".name = 'Human' AND "episode".code = 'Empire'
 ```
