@@ -1,9 +1,9 @@
 # EXAMPLE Starwars: Translating mappings online for Javascript and a set of CSV files (assuming that you have npm and node or docker installed
 
-## Mappings: https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl
+# Mappings: https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl
 
-## Queries
-* Q01: To query the hero in every episode
+# Queries
+## Q01: To query the hero in every episode
 ```
 {
   ListHeroes {
@@ -19,7 +19,7 @@
 }
 ```
 
-* Q02: to query for the ID and friends of R2-D2
+## Q02: to query for the ID and friends of R2-D2
 ```
 {
   ListCharacter(name: "R2 D2") {
@@ -34,7 +34,7 @@
 }
 ```
 
-* Q03: to query for Luke Skywalker directly, using his ID
+## Q03: to query for Luke Skywalker directly, using his ID
 ```
 {
   ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
@@ -43,7 +43,7 @@
 }
 ```
 
-* Q04: to query for both Luke and Leia
+## Q04: to query for both Luke and Leia
 ```
 query FetchLukeAndLeiaAliased {
   luke: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
@@ -55,7 +55,7 @@ query FetchLukeAndLeiaAliased {
 }
 ```
 
-* Q05: to verify that R2-D2 is a droid
+## Q05: to verify that R2-D2 is a droid
 ```
 {
   ListCharacter(name: "R2 D2") {
@@ -69,7 +69,7 @@ query FetchLukeAndLeiaAliased {
 }
 ```
 
-* Q06: to verify that the hero of episode Empire is a human
+## Q06: to verify that the hero of episode Empire is a human
 ```
 {
   ListHeroes {
