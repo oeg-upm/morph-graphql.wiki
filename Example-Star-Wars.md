@@ -86,6 +86,7 @@ LEFT JOIN characters "hero" ON "listHeroes".charid = "hero".id
 ```
 
 ## Q02: to query for the ID and friends of R2-D2
+### GraphQL Query
 ```
 {
   ListCharacter(name: "R2 D2") {
@@ -99,6 +100,54 @@ LEFT JOIN characters "hero" ON "listHeroes".charid = "hero".id
   }
 }
 ```
+### GraphQL Query Result
+```
+{
+  "data": {
+    "listCharacter": [
+      {
+        "identifier": "http://starwars.mappingpedia.linkeddata.es/character/2001",
+        "name": "R2 D2",
+        "friends": [
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/friends/2001/1000",
+            "charid": "2001",
+            "friendId": "1000"
+          },
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/friends/2001/1002",
+            "charid": "2001",
+            "friendId": "1002"
+          },
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/friends/2001/1003",
+            "charid": "2001",
+            "friendId": "1003"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Resulting SQL Query
+```
+
+
+SELECT
+  "listCharac"."id" AS "id",
+  'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' AS "identifier",
+  '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name",
+  "friends"."id" || "friends"."fid" AS "friends__id#fid",
+  'http://starwars.mappingpedia.linkeddata.es/friends/' || "friends".id || '/' || "friends".fid || '' AS "friends__identifier",
+  "friends"."id" AS "friends__charid",
+  "friends"."fid" AS "friends__friendId"
+FROM characters "listCharac"
+LEFT JOIN friends "friends" ON "listCharac".id = "friends".id
+WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2'
+```
+
 
 ## Q03: to query for Luke Skywalker directly, using his ID
 ```
