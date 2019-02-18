@@ -221,6 +221,7 @@ WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id
 ```
 
 ## Q05: to verify that R2-D2 is a droid
+### GraphQL Query
 ```
 {
   ListCharacter(name: "R2 D2") {
@@ -232,6 +233,38 @@ WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id
     }
   }
 }
+```
+### GraphQL Query Result
+```
+{
+  "data": {
+    "listCharacter": [
+      {
+        "identifier": "http://starwars.mappingpedia.linkeddata.es/character/2001",
+        "name": "R2 D2",
+        "type": [
+          {
+            "identifier": "http://starwars.mappingpedia.linkeddata.es/type/D",
+            "name": "Droid"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+### Resulting SQL Query
+```
+SELECT
+  "listCharac"."id" AS "id",
+  'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' AS "identifier",
+  '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name",
+  "type"."id" AS "type__id",
+  'http://starwars.mappingpedia.linkeddata.es/type/' || "type".id || '' AS "type__identifier",
+  "type"."name" AS "type__name"
+FROM characters "listCharac"
+LEFT JOIN types "type" ON "listCharac".typeid = "type".id
+WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2' AND "type".name = 'Droid'
 ```
 
 ## Q06: to verify that the hero of episode Empire is a human
