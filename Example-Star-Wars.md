@@ -133,8 +133,6 @@ LEFT JOIN characters "hero" ON "listHeroes".charid = "hero".id
 
 ### Resulting SQL Query
 ```
-
-
 SELECT
   "listCharac"."id" AS "id",
   'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' AS "identifier",
@@ -150,6 +148,7 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2'
 
 
 ## Q03: to query for Luke Skywalker directly, using his ID
+### GraphQL Query
 ```
 {
   ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
@@ -157,7 +156,28 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2'
   }
 }
 ```
+### GraphQL Query Result
+```
+{
+  "data": {
+    "listCharacter": [
+      {
+        "name": "Luke Skywalker"
+      }
+    ]
+  }
+}
+```
+### Resulting SQL Query
+```
 
+
+SELECT
+  "listCharac"."id" AS "id",
+  '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name"
+FROM characters "listCharac"
+WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' = 'http://starwars.mappingpedia.linkeddata.es/character/1000'
+```
 ## Q04: to query for both Luke and Leia
 ```
 query FetchLukeAndLeiaAliased {
