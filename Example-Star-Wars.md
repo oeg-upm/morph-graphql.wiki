@@ -6,7 +6,7 @@
 * Q01: To query the hero in every episode
 ```
 {
-  Heroes {
+  ListHeroes {
     episode {
       identifier
       code
@@ -22,7 +22,7 @@
 * Q02: to query for the ID and friends of R2-D2
 ```
 {
-  Character(name: "R2 D2") {
+  ListCharacter(name: "R2 D2") {
     identifier
     name
     friends {
@@ -37,7 +37,7 @@
 * Q03: to query for Luke Skywalker directly, using his ID
 ```
 {
-  Character(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
+  ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
     name
   }
 }
@@ -46,10 +46,10 @@
 * Q04: to query for both Luke and Leia
 ```
 query FetchLukeAndLeiaAliased {
-  luke: Character(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
+  luke: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
     name
   }
-  leia: Character(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1003") {
+  leia: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1003") {
     name
   }
 }
@@ -58,7 +58,7 @@ query FetchLukeAndLeiaAliased {
 * Q05: to verify that R2-D2 is a droid
 ```
 {
-  Character(name: "R2 D2") {
+  ListCharacter(name: "R2 D2") {
     identifier
     name
     type(name: "Droid") {
@@ -72,7 +72,7 @@ query FetchLukeAndLeiaAliased {
 * Q06: to verify that the hero of episode Empire is a human
 ```
 {
-  Heroes {
+  ListHeroes {
     identifier
     hero {
       identifier
