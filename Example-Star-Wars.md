@@ -170,8 +170,6 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2'
 ```
 ### Resulting SQL Query
 ```
-
-
 SELECT
   "listCharac"."id" AS "id",
   '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name"
@@ -179,6 +177,7 @@ FROM characters "listCharac"
 WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' = 'http://starwars.mappingpedia.linkeddata.es/character/1000'
 ```
 ## Q04: to query for both Luke and Leia
+### GraphQL Query
 ```
 query FetchLukeAndLeiaAliased {
   luke: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
@@ -188,6 +187,37 @@ query FetchLukeAndLeiaAliased {
     name
   }
 }
+```
+### GraphQL Query Result
+```
+{
+  "data": {
+    "luke": [
+      {
+        "name": "Luke Skywalker"
+      }
+    ],
+    "leia": [
+      {
+        "name": "Leia Organa"
+      }
+    ]
+  }
+}
+```
+### Resulting SQL Query
+```
+SELECT
+  "listCharac"."id" AS "id",
+  '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name"
+FROM characters "listCharac"
+WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' = 'http://starwars.mappingpedia.linkeddata.es/character/1000'
+
+SELECT
+  "listCharac"."id" AS "id",
+  '' || "listCharac".fname || ' ' || "listCharac".lname || '' AS "name"
+FROM characters "listCharac"
+WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id || '' = 'http://starwars.mappingpedia.linkeddata.es/character/1003'
 ```
 
 ## Q05: to verify that R2-D2 is a droid
