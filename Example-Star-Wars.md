@@ -1,6 +1,7 @@
 # EXAMPLE Starwars: Translating mappings online for Javascript and a set of CSV files (assuming that you have npm and node or docker installed
 
-# Mappings: https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl
+# Dataset: CSV files in https://github.com/oeg-upm/mapping-translator/tree/master/examples/starwars
+# Mapping: https://raw.githubusercontent.com/fpriyatna/mapping-translator/master/examples/starwars/mappings6.ttl
 
 # Commands
 ```
