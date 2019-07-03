@@ -20,7 +20,7 @@
 ### GraphQL Query
 ```
 {
-  ListHeroes {
+  listHeroes {
     episode {
       identifier
       code
@@ -102,7 +102,7 @@ LEFT JOIN characters "hero" ON "listHeroes".charid = "hero".id
 ### GraphQL Query
 ```
 {
-  ListCharacter(name: "R2 D2") {
+  listCharacter(name: "R2 D2") {
     identifier
     name
     friends {
@@ -164,7 +164,7 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2'
 ### GraphQL Query
 ```
 {
-  ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
+  listCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
     name
   }
 }
@@ -193,10 +193,10 @@ WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id
 ### GraphQL Query
 ```
 query FetchLukeAndLeiaAliased {
-  luke: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
+  luke: listCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1000") {
     name
   }
-  leia: ListCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1003") {
+  leia: listCharacter(identifier: "http://starwars.mappingpedia.linkeddata.es/character/1003") {
     name
   }
 }
@@ -237,7 +237,7 @@ WHERE 'http://starwars.mappingpedia.linkeddata.es/character/' || "listCharac".id
 ### GraphQL Query
 ```
 {
-  ListCharacter(name: "R2 D2") {
+  listCharacter(name: "R2 D2") {
     identifier
     name
     type(name: "Droid") {
@@ -284,7 +284,7 @@ WHERE '' || "listCharac".fname || ' ' || "listCharac".lname || '' = 'R2 D2' AND 
 ### GraphQL Query
 ```
 {
-  ListHeroes {
+  listHeroes {
     identifier
     hero {
       identifier
